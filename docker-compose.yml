@@ -1,0 +1,16 @@
+services:
+  swift-verify:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: learning-system-swift-verify
+
+  firebase-emulator:
+    build:
+      context: .
+      dockerfile: docker/firebase-emulator/Dockerfile
+    container_name: learning-system-firebase-emulator
+    ports:
+      - "4000:4000"   # Firebase Emulator UI
+      - "8080:8080"   # Firestore Emulator
+      - "9099:9099"   # Auth Emulator
